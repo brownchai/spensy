@@ -25,7 +25,7 @@ export function createApp(db: DB, port: number) {
   const app = new Hono()
   const hosts = new Set([`127.0.0.1:${port}`, `localhost:${port}`])
 
-  // Only pages served by this app, on this Mac, may use it.
+  // Only pages served by this app, on this computer, may use it.
   app.use('*', async (c, next) => {
     if (!hosts.has(c.req.header('host') ?? '')) return c.json({ error: 'Not allowed' }, 403)
     if (c.req.method !== 'GET' && c.req.method !== 'HEAD') {
@@ -192,7 +192,7 @@ export function createApp(db: DB, port: number) {
     return c.json({ text: [readFileSync(join(root, 'IMPORT.md'), 'utf8').trim(), '', '## Names in this copy of Spensy', '',
       ...people.map(p => `- ${p.name}: ${(db.prepare('SELECT name FROM accounts WHERE person_id = ? AND active = 1 ORDER BY name').pluck().all(p.id) as string[]).join(', ') || 'no accounts yet'}`),
       `- Categories: ${list('SELECT id FROM categories WHERE active = 1 ORDER BY sort').map(x => `\`${x}\``).join(', ')}`,
-      `- The import command on this Mac: \`"${join(root, 'spensy')}" import <file.json>\``].join('\n') })
+      `- The import command on this computer: \`"${join(root, process.platform === 'win32' ? 'spensy.cmd' : 'spensy')}" import <file.json>\``].join('\n') })
   })
 
   // Settings

@@ -5,7 +5,9 @@ import { dirname, join } from 'node:path'
 
 export type DB = Database.Database
 
-export const dataDir = () => process.env.SPENSY_DATA_DIR ?? join(homedir(), 'Library/Application Support/Spensy')
+export const dataDir = () => process.env.SPENSY_DATA_DIR ?? (process.platform === 'win32'
+  ? join(process.env.LOCALAPPDATA ?? join(homedir(), 'AppData/Local'), 'Spensy')
+  : join(homedir(), 'Library/Application Support/Spensy'))
 export const dbPath = () => join(dataDir(), 'ledger.db')
 export const now = () => new Date().toISOString()
 

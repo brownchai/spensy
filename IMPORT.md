@@ -5,7 +5,7 @@ Instructions for an AI assistant, such as Claude or ChatGPT. The person gives yo
 1. Read every page and extract every posted transaction. Skip balances, totals due, reward points and offers. Never invent a row; if part of the statement is unreadable, say which part.
 2. Write **only the statement's rows** to a `.json` file in the format below, named after the account and month.
 3. Check it against the statement: the number of rows, and the total debits and credits if they are printed.
-4. Give the person the file to download. In Spensy they choose Review > Imports > **Open an import file**. If you can run commands on their Mac, run Spensy's `import` command with the file instead.
+4. Give the person the file to download. In Spensy they choose Review > Imports > **Open an import file**. If you can run commands on their computer, run Spensy's `import` command with the file instead.
 5. Tell the person how many rows there are and anything you were unsure about.
 
 Importing only holds the rows for review. Do not edit Spensy's database directly, and do not leave out rows because they look like duplicates. The app flags duplicates and the person decides.

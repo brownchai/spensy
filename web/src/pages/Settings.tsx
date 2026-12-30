@@ -69,13 +69,13 @@ export function Settings() {
             <div className="border-t border-line"><List label="Names to tidy" bare>{variants.map(v => <Row key={v[0].payee} title={v[0].payee} note={`Also ${v.slice(1).map(x => `${x.payee} (${x.n})`).join(', ')}`}
               action={<Button look="quiet" aria-label={`Use “${v[0].payee}” for all`} onClick={() => run('/payees/merge', 'POST', { from: v.map(x => x.payee), to: v[0].payee }, `Merged into “${v[0].payee}”`)}>Use for all</Button>} />)}</List></div></details>
         </Section>}
-        <Section title="Data and backup" note="Backups are made daily while the app runs, and before every import. They are on this Mac only.">
+        <Section title="Data and backup" note="Backups are made daily while the app runs, and before every import. They are on this computer only.">
           <List label="Data and backup">
             <Row title="Backups" note={backups ? `${backups.length} kept${backups[0] ? `, latest ${showTime(backups[0].at)}` : ''}` : ' '} action={<Button disabled={save.isPending} onClick={() => run('/backups', 'POST', {}, 'Backup made')}>Back up now</Button>} />
             <Row title="Transactions" note="A CSV file, for a spreadsheet" action={<Download href="/api/export/csv" label="Transactions (CSV)" />} />
             <Row title="Everything" note="A JSON file with all records and their history" action={<Download href="/api/export/json" label="Everything (JSON)" />} />
           </List>
-          <p className="mt-3 text-sm text-muted">To restore a backup, quit Spensy and follow “Restore a backup” in its README.</p>
+          <p className="mt-3 text-sm text-muted">To restore a backup, quit Spensy and follow “Restore a backup” in the guide book.</p>
         </Section>
         <div className="mt-4 empty:hidden"><ErrorNote error={save.error} /></div>
       </div>

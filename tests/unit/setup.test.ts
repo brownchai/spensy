@@ -2,6 +2,7 @@ import { execFile } from 'node:child_process'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { pathToFileURL } from 'node:url'
 import { promisify } from 'node:util'
 import { expect, it } from 'vitest'
 import { createApp } from '../../server/app.ts'
@@ -37,7 +38,7 @@ it('the instructions for an AI name the people and accounts, and their example c
 })
 it('programs that open a new database at the same moment all succeed', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'spensy-test-'))
-  const open = `const { openDb } = await import(${JSON.stringify(join(import.meta.dirname, '../../server/db.ts'))}); openDb().close()`
+  const open = `const { openDb } = await import(${JSON.stringify(pathToFileURL(join(import.meta.dirname, '../../server/db.ts')).href)}); openDb().close()`
   try {
     await Promise.all(Array.from({ length: 6 }, () => promisify(execFile)(process.execPath, ['--input-type=module', '-e', open], { env: { ...process.env, SPENSY_DATA_DIR: dir } })))
   } finally { rmSync(dir, { recursive: true }) }

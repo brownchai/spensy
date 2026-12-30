@@ -5,7 +5,7 @@ import { formatMoney } from '../../shared/money.ts'
 import { daysBetween, plain } from '../../shared/text.ts'
 import { keepTab } from './layers.ts'
 
-// The app is on this Mac, so it works without the internet: never wait for a connection.
+// The app is on this computer, so it works without the internet: never wait for a connection.
 export const client = new QueryClient({ defaultOptions: { queries: { retry: 1, staleTime: 5_000, networkMode: 'always' }, mutations: { networkMode: 'always' } } })
 
 /** Something could not be shown, as opposed to saved. Trying again is safe. */
