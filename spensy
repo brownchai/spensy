@@ -1,0 +1,39 @@
+#!/bin/bash
+# Spensy launcher: finds Node 24, then runs a command.
+set -e
+from="$PWD"
+cd "$(dirname "$0")"
+# Inside Spensy.app, use the Node that comes with it.
+if [ -x ../node ] && [ -d ../../MacOS ]; then node() { ../node "$@"; }; run=(../node); else run=(node); fi
+major() { "$1" -p 'process.versions.node.split(".")[0]' 2>/dev/null || echo 0; }
+if [ "$(major node)" -lt 24 ]; then
+  for dir in $(ls -d "$HOME"/.nvm/versions/node/v2[4-9]*/bin 2>/dev/null | sort -V -r); do
+    if [ "$(major "$dir/node")" -ge 24 ]; then export PATH="$dir:$PATH"; break; fi
+  done
+fi
+[ "$(major node)" -ge 24 ] || { echo "Node 24 or later is needed."; exit 1; }
+# A file given by its path must still be found after moving to this folder.
+cmd="${1:-start}"; shift || true
+if [ "$cmd" = import ] && [ -n "${1:-}" ]; then case "$1" in /*) ;; *) set -- "$from/$1" ;; esac; fi
+port="${SPENSY_PORT:-4830}"
+url="http://127.0.0.1:$port"
+running() { curl -fs "$url/api/health" 2>/dev/null | grep -q spensy; }
+case "$cmd" in
+  open)
+    if ! running; then
+      [ -f dist/web/index.html ] || npm run build
+      logs="${SPENSY_DATA_DIR:-$HOME/Library/Application Support/Spensy}"; mkdir -p "$logs"
+      nohup "${run[@]}" server/index.ts > "$logs/server.log" 2>&1 &
+      for _ in $(seq 1 50); do running && break; sleep 0.1; done
+      running || { echo "The app did not start:"; cat "$logs/server.log"; exit 1; }
+    fi
+    [ -n "$SPENSY_NO_BROWSER" ] || open "$url"
+    echo "Spensy is running at $url. You can close this window." ;;
+  stop)
+    running || { echo "The app is not running."; exit 0; }
+    kill $(lsof -tiTCP:"$port" -sTCP:LISTEN) && echo "Stopped." ;;
+  start)   [ -f dist/web/index.html ] || npm run build; exec "${run[@]}" server/index.ts ;;
+  import|backup|restore) exec "${run[@]}" "scripts/$cmd.ts" "$@" ;;
+  build|test|test:e2e|typecheck|dev) exec npm run "$cmd" -- "$@" ;;
+  *) echo "Usage: ./spensy [open|start|stop|import|backup|restore|build|test|test:e2e|typecheck]"; exit 1 ;;
+esac

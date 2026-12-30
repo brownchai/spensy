@@ -1,0 +1,13 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+*.db
+*.db-*
+backups/
+statements/
+imports/
+.DS_Store
+*.zip
+*.app/
+Spensy-Guide-Book.pdf

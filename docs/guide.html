@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Spensy guide book</title>
+<style>
+@page{size:A4;margin:18mm 17mm 16mm}
+*{box-sizing:border-box}body{font:11pt/1.5 -apple-system,"Helvetica Neue",sans-serif;color:#1b211f;margin:0}
+section{break-before:page}h1{font-size:23pt;line-height:1.2;margin:0 0 4mm;letter-spacing:-.02em}h2{font-size:13.5pt;margin:7mm 0 2mm;break-after:avoid}
+p{margin:0 0 3mm}.lead{color:#5b6562;font-size:12.5pt}ol,ul{margin:0 0 3mm;padding-left:6mm}li{margin-bottom:1.8mm}
+img.s{width:82%;border:1px solid #d9dedc;border-radius:3mm;display:block;margin:4mm 0}
+code{font:9.5pt ui-monospace,Menlo,monospace;background:#eef1f0;padding:.4mm 1.2mm;border-radius:1mm}pre{background:#eef1f0;padding:3mm;border-radius:2mm;font:8.8pt/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;margin:0 0 3mm}
+.note{background:#e3eeea;border-radius:3mm;padding:4mm 5mm;margin:4mm 0;break-inside:avoid}.note p:last-child{margin:0}
+table{border-collapse:collapse;width:100%;margin:2mm 0 4mm}td,th{text-align:left;vertical-align:top;padding:2mm 3mm 2mm 0;border-bottom:1px solid #d9dedc}tr{break-inside:avoid}
+.cover{height:255mm;display:flex;flex-direction:column;justify-content:center}.cover img.i{width:26mm;margin-bottom:8mm}.cover h1{font-size:38pt;margin-bottom:3mm}a{color:#1d5c4a}
+
+</style>
+<div class="cover"><img class="i" src="../web/public/icon.svg" alt=""><h1>Spensy</h1><p class="lead">Guide book: download it, set it up, and add your first statement.</p>
+<table class="toc" style="margin-top:14mm"><tr><td>1. Download and install</td></tr><tr><td>2. Open it the first time</td></tr><tr><td>3. Set it up</td></tr><tr><td>4. Add your first payments</td></tr><tr><td>5. Find your way around</td></tr><tr><td>6. Your data and backups</td></tr><tr><td>7. If something goes wrong</td></tr></table>
+<p class="lead" style="font-size:10pt;margin-top:8mm">For version 1.0.0 on a Mac. The names and amounts in the pictures are invented.</p></div>
+
+<section><h1>1. Download and install</h1><p class="lead">You need a Mac with macOS 13.5 or later, about 200 MB of free space, and a web browser. Nothing else has to be installed.</p>
+<h2>Which Mac do I have?</h2><p>Open the Apple menu and choose <b>About This Mac</b>.</p>
+<table><tr><th>It says</th><th>Download</th></tr><tr><td>Chip: Apple M1, M2, M3 or later</td><td><code>Spensy-1.0.0-Apple-silicon.zip</code></td></tr><tr><td>Processor: Intel</td><td><code>Spensy-1.0.0-Intel.zip</code></td></tr></table>
+<h2>Install</h2><ol><li>Go to <a href="https://github.com/brownchai/spensy/releases/latest">github.com/brownchai/spensy/releases/latest</a>.</li><li>Under <b>Assets</b>, click the zip file for your Mac.</li><li>Open your Downloads folder. If you see a zip file, double-click it. You get <b>Spensy</b>, with a green ₹ icon.</li><li>Drag <b>Spensy</b> into your <b>Applications</b> folder.</li></ol>
+<div class="note"><p>Do not download “Source code” unless you want to work on the code.</p></div></section>
+
+<section><h1>2. Open it the first time</h1><p class="lead">macOS stops Spensy the first time, because it is not registered with Apple’s paid developer programme. You allow it once.</p>
+<h2>macOS 15 or later</h2><ol><li>Double-click <b>Spensy</b> in Applications. macOS says it was not opened. Click <b>Done</b>, not “Move to Trash”.</li><li>Open <b>System Settings</b>, then <b>Privacy &amp; Security</b>.</li><li>Scroll down to <b>Security</b>. Beside the message about Spensy, click <b>Open Anyway</b>.</li><li>Confirm, and enter your Mac password if asked.</li></ol>
+<h2>macOS 13 or 14</h2><ol><li>In Applications, hold <b>Control</b> and click <b>Spensy</b>. Choose <b>Open</b>.</li><li>Click <b>Open</b> again.</li></ol>
+<div class="note"><p><b>Allow it only if you downloaded it from the page above.</b> The code is public there, so anyone can check what it does.</p></div>
+<h2>What you see next</h2><p>Spensy opens as a page in your web browser. The first start can take up to a minute. The address is <code>http://127.0.0.1:4830</code>, which means “this Mac”: the page is not on the internet and nobody else can open it.</p>
+<p>The Spensy icon stays in the Dock while it runs. Click it to get the page back if you closed it. To stop Spensy, right-click the icon and choose <b>Quit</b>.</p></section>
+
+<section><h1>3. Set it up</h1><p class="lead">One short form, and you are ready.</p><img class="s" src="images/welcome.png" alt="The Welcome page">
+<ol><li><b>Your name</b>, as you want to see it beside your payments.</li><li><b>Your main bank account.</b> Only a name, such as “HDFC Bank”. Spensy never asks for account numbers or bank passwords, and does not connect to your bank.</li><li><b>Second person</b>, if you share money with someone. Leave it empty otherwise.</li><li>Click <b>Start</b>.</li></ol>
+<p>You can change names, add accounts and cards, and choose another currency symbol under <b>Settings</b>.</p></section>
+
+<section><h1>4. Add your first payments</h1>
+<h2>One payment</h2><p>Click <b>Add transaction</b>, or press <b>N</b>. Fill in the amount, who was paid and the category.</p>
+<h2>A whole statement, with an AI chat</h2><p>An AI chat that can read files turns your statement into a file that Spensy understands.</p>
+<ol><li>In Spensy, choose <b>Review</b>, then <b>Imports</b>. Click <b>Copy instructions for the AI</b>.</li><li>Open your AI chat, such as Claude or ChatGPT. Attach the statement (PDF, screenshot or CSV), paste the instructions, and say whose account it is.</li><li>Download the <code>.json</code> file it makes. If it shows the text instead, ask: “Give me this as a .json file to download.”</li><li>Back in Spensy, click <b>Open an import file</b> and choose that file.</li></ol>
+<img class="s" src="images/check.png" alt="Checking the rows of a statement">
+<ol start="5"><li>Check the rows. Compare the count and the total with your statement, because an AI can misread. Untick what you do not want, and click a row to correct it.</li><li>Click <b>Add</b>. Only now do the payments count.</li></ol>
+<div class="note"><p><b>Privacy.</b> Spensy sends nothing anywhere. But the AI chat you use will see the statement you attach and the names in the instructions. Cover account numbers first if you prefer, or add payments by hand.</p></div></section>
+
+<section><h1>5. Find your way around</h1><img class="s" src="images/home.png" alt="Home">
+<table><tr><th>Page</th><th>What it tells you</th></tr><tr><td><b>Home</b></td><td>How this month is going, where the money went, and which bills are coming</td></tr><tr><td><b>Transactions</b></td><td>Every payment. Search, filter, and change one or many</td></tr><tr><td><b>Review</b></td><td>What needs you: possible matches, unclear payments, and imported statements</td></tr><tr><td><b>Plan</b></td><td>Goals for the month, bills and subscriptions</td></tr><tr><td><b>Reports</b></td><td>Spending over time, and money in and out</td></tr><tr><td><b>Chapters</b></td><td>What a trip or a big purchase cost in all</td></tr><tr><td><b>Investments</b></td><td>What you hold and what it is worth, at prices you enter</td></tr></table>
+<h2>Good first steps</h2><ol><li>Import the last two or three months, so Spensy can compare months and find repeating bills.</li><li>Answer what is waiting under <b>Review</b>. A card bill you paid is not spending twice.</li><li>Set a limit for the month under <b>Plan</b>.</li><li>Make a <b>Chapter</b> for your last trip.</li></ol>
+<p>Almost every change offers <b>Undo</b>, so you can try things.</p></section>
+
+<section><h1>6. Your data and backups</h1><p>Everything is in one folder on your Mac. To see it, click Spensy in the Dock, then choose <b>Spensy &gt; Show Data Folder</b> in the menu bar at the top.</p><pre>~/Library/Application Support/Spensy</pre>
+<ul><li>Spensy makes a backup every day it runs, and before every import.</li><li>These backups are on the same Mac. Keep a copy elsewhere too, for example with Time Machine.</li><li>The records are not separately encrypted. They rely on your Mac login, so turn on <b>FileVault</b> in System Settings.</li><li>Under <b>Settings</b> you can download everything as a spreadsheet file (CSV) or a full copy (JSON).</li></ul>
+<h2>Restore a backup</h2><ol><li>Quit Spensy.</li><li>Open <b>Terminal</b> and paste this to see your backups:<pre>/Applications/Spensy.app/Contents/Resources/app/spensy restore</pre></li><li>Run it again with the name of a backup at the end. Your present records are saved first.<pre>/Applications/Spensy.app/Contents/Resources/app/spensy restore ledger-2026-12-30.db</pre></li></ol>
+<h2>Update</h2><p>Quit Spensy, download the new version, and replace the app in Applications. Your records stay, because they are not inside the app. macOS may ask you to allow it again.</p>
+<h2>Move to another Mac</h2><p>Quit Spensy on both. Copy the data folder to the same place on the new Mac, then open Spensy there.</p>
+<h2>Remove it</h2><p>Quit Spensy and move the app to the Trash. Your records stay until you also delete the data folder.</p></section>
+
+<section><h1>7. If something goes wrong</h1><table><tr><th style="width:42%">What you see</th><th>What to do</th></tr>
+<tr><td>“Open Anyway” is not there</td><td>Double-click Spensy again, then look within an hour. The button goes away after that.</td></tr>
+<tr><td>“You can’t open the application because it is not supported on this Mac”</td><td>You have the zip for the other kind of Mac, or macOS is older than 13.5. See page 2.</td></tr>
+<tr><td>“Spensy could not start”, and it mentions port 4830</td><td>Another program uses the same address. Quit it, or restart the Mac.</td></tr>
+<tr><td>The browser says it cannot connect</td><td>Spensy is not running. Open it from Applications.</td></tr>
+<tr><td>The page is gone</td><td>Click the Spensy icon in the Dock.</td></tr>
+<tr><td>“This is not an import file”</td><td>You chose the bank’s own file. Let the AI chat turn it into a <code>.json</code> file first. See page 5.</td></tr>
+<tr><td>The import file has an error in a row</td><td>Copy Spensy’s message into the AI chat and ask it to correct the file.</td></tr>
+<tr><td>A payment was added twice</td><td>Open one of them and move it to the Trash. You can undo that.</td></tr></table>
+<h2>Still stuck?</h2><p>Describe it at <a href="https://github.com/brownchai/spensy/issues">github.com/brownchai/spensy/issues</a>. That page is public, so leave out your statements, names and amounts. If Spensy does not start, the file <code>server.log</code> in the data folder says why.</p>
+<h2>What has been tested</h2><p>Version 1.0.0 was tested on macOS 26 with Google Chrome. The Intel version was tested on an Apple silicon Mac that runs Intel apps, not on a real Intel Mac. Safari and other browsers should work but were not tested.</p></section></html>
